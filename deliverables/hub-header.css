@@ -1,23 +1,37 @@
-/* Hub Leather — header-only KOZA update.
- * Keep the existing shell, logo assets/sizing, container width and responsive
- * positioning. Every selector is confined to #masthead.hlp-header.
+/* Hub Leather — original navigation restored, KOZA appended after it.
+ * All selectors are confined to the existing header. Menu text, order, hrefs,
+ * logo dimensions and the original desktop theme/hover styles are retained.
  */
 .hlp-site #masthead.hlp-header #header-main > .container > .row {
-  /* 141px row + the theme's existing 1px border = the original ~142px shell. */
-  min-height: 141px;
   flex-wrap: nowrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
 }
 .hlp-site #masthead.hlp-header .header-branding {
   flex: 0 0 auto;
-  /* The row gap supplies spacing; avoid double-counting the old menu gutter. */
-  margin-right: 0;
 }
-/* The original two logo variants use the same unchanged image. Visibility
- * removes the transparent duplicate from keyboard/accessibility navigation
- * without changing the original image dimensions or branding markup. */
+.hlp-site #masthead.hlp-header .header-navigation {
+  min-width: 0;
+  margin-left: 0;
+  justify-content: flex-end !important;
+}
+.hlp-site #masthead.hlp-header .main-navigation {
+  min-width: 0;
+}
+.hlp-site #masthead.hlp-header #primary-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.hlp-site #masthead.hlp-header #primary-menu > li {
+  flex: 0 0 auto;
+}
+.hlp-site #masthead.hlp-header .site-menu-right {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding-left: 12px;
+}
+/* Keep the original two variants; only prevent the transparent duplicate
+ * logo from becoming an invisible keyboard stop. No image sizing changes. */
 .hlp-site #masthead.hlp-header .header-branding .logo-dark {
   visibility: hidden;
 }
@@ -29,10 +43,10 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 12px;
   min-height: 48px;
-  margin: 0 15px 0 0;
-  padding: 0 24px;
+  margin: 0;
+  padding: 0 18px;
   border: 1px solid #dec4a5;
   border-radius: 4px;
   background-color: var(--hlp-accent, #8e5625);
@@ -72,40 +86,84 @@
   }
 }
 @media (max-width: 1199px) {
-  .hlp-site #masthead.hlp-header #header-main {
-    container: hlp-header-shell / inline-size;
+  /* All eight navigation items stay visible: wrap the existing list below
+   * the logo/action row instead of restoring the snapshot's hidden drawer. */
+  .hlp-site #masthead.hlp-header #header-main > .container > .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
   }
-  /* Use the existing brand brown behind the unchanged white logo; the
-   * inherited white tablet/mobile surface otherwise makes it invisible. */
+  .hlp-site #masthead.hlp-header .header-branding {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hlp-site #masthead.hlp-header .header-navigation {
+    display: contents;
+    visibility: visible;
+  }
+  .hlp-site #masthead.hlp-header .main-navigation {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    position: static;
+    transform: none;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0 15px 15px;
+    overflow: visible;
+    background: transparent;
+  }
+  .hlp-site #masthead.hlp-header .main-navigation-inner {
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+  }
+  .hlp-site #masthead.hlp-header #primary-menu {
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0;
+  }
+  .hlp-site #masthead.hlp-header #primary-menu > li > a {
+    padding: 10px 9px;
+    line-height: 24px;
+    color: #fffaf5;
+    white-space: nowrap;
+  }
+  .hlp-site #masthead.hlp-header #primary-menu > li > a:hover {
+    background-color: var(--hlp-accent, #8e5625);
+    color: #fffaf5;
+  }
+  .hlp-site #masthead.hlp-header .site-menu-right {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 15px 0 0;
+    padding: 0;
+    border: 0;
+    line-height: normal;
+  }
+  /* Only unused drawer chrome is suppressed, never a navigation item. The
+   * original markup is retained; the exported search form was already inert. */
+  .hlp-site #masthead.hlp-header .menu-mobile-close,
+  .hlp-site #masthead.hlp-header .header-mobile-search,
+  .hlp-site #masthead.hlp-header .menu-mobile-overlay,
+  .hlp-site #masthead.hlp-header #main-menu-mobile {
+    display: none;
+  }
+  /* Retain the preceding KOZA release's brand-brown mobile surface so the
+   * unchanged white logo remains legible. Desktop surfaces stay original. */
   .hlp-site #masthead.hlp-header #header-wrap,
   .hlp-site #masthead.hlp-header #header-main {
     background-color: var(--hlp-brown, #2a1b14);
   }
-  .hlp-site #masthead.hlp-header #header-main > .container > .row {
-    min-height: 181px;
+  .hlp-site #masthead.hlp-header #topbar {
+    background: transparent;
   }
   .hlp-site #masthead.hlp-header .header-branding .logo-dark {
     visibility: visible;
   }
   .hlp-site #masthead.hlp-header .header-branding .logo-light {
     visibility: hidden;
-  }
-  /* The removed strip occupied one row at >=1056px of available width,
-   * otherwise two rows. Keep those original offsets without retaining its
-   * text or controls. A container query accounts for desktop scrollbars. */
-  @container hlp-header-shell (min-width: 1056px) {
-    .hlp-site #masthead.hlp-header #header-main > .container > .row {
-      min-height: 151px;
-    }
-  }
-}
-@media (max-width: 767px) {
-  .hlp-site #masthead.hlp-header #header-main > .container > .row {
-    min-height: 110px;
-  }
-  .hlp-site #page #masthead.hlp-header .hlp-koza {
-    gap: 12px;
-    padding-inline: 18px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
