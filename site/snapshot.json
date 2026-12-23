@@ -1,0 +1,15 @@
+{
+  "generator": "Sitepeel 1.4.0",
+  "title": "Hub Leather",
+  "source": "http://leather.hubleather.com/",
+  "viewport": {
+    "width": 1366,
+    "height": 607
+  },
+  "elementCount": 828,
+  "notes": [
+    "Scripts, frames, typed form values, editable text and credential URL parameters are excluded. Review visible page text before sharing."
+  ],
+  "assetsIncluded": true,
+  "unavailableAssets": []
+}

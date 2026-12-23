@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 130" role="img" aria-label="Client logo placeholder 3">
+  <rect width="280" height="130" fill="none"/>
+  <g fill="#6f5847" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <text x="140" y="54" font-size="30" letter-spacing="3">✦</text>
+    <text x="140" y="92" font-size="22" letter-spacing="5" font-weight="600">NORTHWIND</text>
+    <line x1="86" y1="104" x2="194" y2="104" stroke="#c9b7a6" stroke-width="1"/>
+  </g>
+</svg>

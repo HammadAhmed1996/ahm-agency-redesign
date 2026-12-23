@@ -1,0 +1,55 @@
+{
+  "heading": "Explore Our Leather Products",
+  "subtitle": "Discover our collection of premium leather products, combining quality materials, refined craftsmanship, and timeless style.",
+  "destinationAudit": "No product/category destinations are present in the supplied source. The six category actions are native disabled buttons with no visible status notices. Supply and verify real URLs before enabling links.",
+  "products": [
+    {
+      "id": "shoes",
+      "title": "Leather Shoes",
+      "description": "Refined leather footwear that brings together considered materials, everyday comfort, and timeless style.",
+      "image": "assets/products/leather-shoes.jpg",
+      "alt": "Cognac brown leather lace-up shoes with stitched detailing",
+      "href": null
+    },
+    {
+      "id": "bags",
+      "title": "Leather Bags",
+      "description": "Versatile leather bags with thoughtful storage, clean silhouettes, and carefully finished details.",
+      "image": "assets/products/leather-bags.jpg",
+      "alt": "Chestnut leather travel bag with handles and a shoulder strap",
+      "href": null
+    },
+    {
+      "id": "jackets",
+      "title": "Leather Jackets",
+      "description": "Distinctive leather jackets defined by rich texture, considered silhouettes, and lasting appeal.",
+      "image": "assets/products/leather-jackets.jpg",
+      "alt": "Dark brown zip-front leather jacket on a wooden hanger",
+      "href": null
+    },
+    {
+      "id": "wallets",
+      "title": "Leather Wallets",
+      "description": "Streamlined leather wallets with practical organization, neat stitching, and a refined feel.",
+      "image": "assets/products/leather-wallets.jpg",
+      "alt": "Open cognac leather bifold wallet with stitched card slots",
+      "href": null
+    },
+    {
+      "id": "belts",
+      "title": "Leather Belts",
+      "description": "Classic leather belts with clean finishes and understated hardware to complete your everyday wardrobe.",
+      "image": "assets/products/leather-belts.jpg",
+      "alt": "Coiled brown leather belt with an antique brass buckle and matching key loop",
+      "href": null
+    },
+    {
+      "id": "accessories",
+      "title": "Leather Accessories",
+      "description": "Thoughtful leather essentials that bring character, purpose, and considered detail to everyday life.",
+      "image": "assets/products/leather-accessories-detail.jpg",
+      "alt": "Cognac leather passport cover, glasses case, and key loop on a warm stone surface",
+      "href": null
+    }
+  ]
+}

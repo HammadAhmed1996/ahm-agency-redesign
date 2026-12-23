@@ -1,0 +1,177 @@
+/* Hub Leather — original navigation restored, KOZA appended after it.
+ * All selectors are confined to the existing header. Menu text, order, hrefs,
+ * logo dimensions and the original desktop theme/hover styles are retained.
+ */
+.hlp-site #masthead.hlp-header #header-main > .container > .row {
+  flex-wrap: nowrap;
+}
+.hlp-site #masthead.hlp-header .header-branding {
+  flex: 0 0 auto;
+}
+.hlp-site #masthead.hlp-header .header-navigation {
+  min-width: 0;
+  margin-left: 0;
+  justify-content: flex-end !important;
+}
+.hlp-site #masthead.hlp-header .main-navigation {
+  min-width: 0;
+}
+.hlp-site #masthead.hlp-header #primary-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.hlp-site #masthead.hlp-header #primary-menu > li {
+  flex: 0 0 auto;
+}
+.hlp-site #masthead.hlp-header .site-menu-right {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding-left: 12px;
+}
+/* Keep the original two variants; only prevent the transparent duplicate
+ * logo from becoming an invisible keyboard stop. No image sizing changes. */
+.hlp-site #masthead.hlp-header .header-branding .logo-dark {
+  visibility: hidden;
+}
+.hlp-site #masthead.hlp-header .header-branding .logo-light {
+  visibility: visible;
+}
+.hlp-site #page #masthead.hlp-header .hlp-koza {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 18px;
+  border: 1px solid #dec4a5;
+  border-radius: 4px;
+  background-color: var(--hlp-accent, #8e5625);
+  color: #fffaf5;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 10%);
+  transition: background-color 240ms ease,
+    border-color 240ms ease,
+    transform 240ms var(--hlp-ease);
+}
+.hlp-site #masthead.hlp-header .hlp-koza__arrow {
+  display: block;
+  flex: 0 0 auto;
+  transition: transform 240ms var(--hlp-ease);
+}
+.hlp-site #page #masthead.hlp-header .hlp-koza:focus-visible {
+  outline: 2px solid #f7f4ef;
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hlp-site #page #masthead.hlp-header .hlp-koza:hover {
+    background-color: #70421c;
+    border-color: #f4e2c9;
+    transform: translateY(-2px);
+  }
+  .hlp-site #masthead.hlp-header .hlp-koza:hover .hlp-koza__arrow {
+    transform: translateX(3px);
+  }
+  .hlp-site #page #masthead.hlp-header .hlp-koza:active {
+    transform: none;
+  }
+}
+@media (max-width: 1199px) {
+  /* All eight navigation items stay visible: wrap the existing list below
+   * the logo/action row instead of restoring the snapshot's hidden drawer. */
+  .hlp-site #masthead.hlp-header #header-main > .container > .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .hlp-site #masthead.hlp-header .header-branding {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hlp-site #masthead.hlp-header .header-navigation {
+    display: contents;
+    visibility: visible;
+  }
+  .hlp-site #masthead.hlp-header .main-navigation {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    position: static;
+    transform: none;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0 15px 15px;
+    overflow: visible;
+    background: transparent;
+  }
+  .hlp-site #masthead.hlp-header .main-navigation-inner {
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+  }
+  .hlp-site #masthead.hlp-header #primary-menu {
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0;
+  }
+  .hlp-site #masthead.hlp-header #primary-menu > li > a {
+    padding: 10px 9px;
+    line-height: 24px;
+    color: #fffaf5;
+    white-space: nowrap;
+  }
+  .hlp-site #masthead.hlp-header #primary-menu > li > a:hover {
+    background-color: var(--hlp-accent, #8e5625);
+    color: #fffaf5;
+  }
+  .hlp-site #masthead.hlp-header .site-menu-right {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 15px 0 0;
+    padding: 0;
+    border: 0;
+    line-height: normal;
+  }
+  /* Only unused drawer chrome is suppressed, never a navigation item. The
+   * original markup is retained; the exported search form was already inert. */
+  .hlp-site #masthead.hlp-header .menu-mobile-close,
+  .hlp-site #masthead.hlp-header .header-mobile-search,
+  .hlp-site #masthead.hlp-header .menu-mobile-overlay,
+  .hlp-site #masthead.hlp-header #main-menu-mobile {
+    display: none;
+  }
+  /* Retain the preceding KOZA release's brand-brown mobile surface so the
+   * unchanged white logo remains legible. Desktop surfaces stay original. */
+  .hlp-site #masthead.hlp-header #header-wrap,
+  .hlp-site #masthead.hlp-header #header-main {
+    background-color: var(--hlp-brown, #2a1b14);
+  }
+  .hlp-site #masthead.hlp-header #topbar {
+    background: transparent;
+  }
+  .hlp-site #masthead.hlp-header .header-branding .logo-dark {
+    visibility: visible;
+  }
+  .hlp-site #masthead.hlp-header .header-branding .logo-light {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hlp-site #page #masthead.hlp-header .hlp-koza,
+  .hlp-site #page #masthead.hlp-header .hlp-koza:hover,
+  .hlp-site #masthead.hlp-header .hlp-koza__arrow,
+  .hlp-site #masthead.hlp-header .hlp-koza:hover .hlp-koza__arrow {
+    transition: none;
+    transform: none;
+  }
+}

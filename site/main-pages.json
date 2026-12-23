@@ -1,0 +1,124 @@
+{
+  "navigation": [
+    {
+      "label": "Home",
+      "previousHref": "#",
+      "href": "index.html"
+    },
+    {
+      "label": "About Us",
+      "previousHref": "#",
+      "href": "about-us.html"
+    },
+    {
+      "label": "Manufacturing",
+      "previousHref": "#",
+      "href": "manufacturing.html"
+    },
+    {
+      "label": "Our Facility",
+      "previousHref": "#",
+      "href": "our-facility.html"
+    },
+    {
+      "label": "Our Products",
+      "previousHref": "#",
+      "href": "our-products.html"
+    },
+    {
+      "label": "Quality & Certifications",
+      "previousHref": "#",
+      "href": "quality-certifications.html"
+    },
+    {
+      "label": "Exibition",
+      "previousHref": "#",
+      "href": "exhibition.html"
+    },
+    {
+      "label": "Contact Us",
+      "previousHref": "#",
+      "href": "contact-us.html"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "about-us",
+      "menu": "About Us",
+      "title": "About Us \u2014 Materials, Craft & Perspective | Hub Leather",
+      "description": "Discover Hub Leather's perspective on leather materials, considered design, and the details that connect products with everyday life.",
+      "bodyClass": "hp-about",
+      "file": "about-us.html",
+      "mainContentWords": 683,
+      "sections": 7,
+      "existingPageOverwritten": false
+    },
+    {
+      "slug": "manufacturing",
+      "menu": "Manufacturing",
+      "title": "Manufacturing \u2014 From Brief to Finish | Hub Leather",
+      "description": "Explore the material, pattern, construction, finishing, and sample-review questions behind a considered leather product brief.",
+      "bodyClass": "hp-making",
+      "file": "manufacturing.html",
+      "mainContentWords": 936,
+      "sections": 7,
+      "existingPageOverwritten": false
+    },
+    {
+      "slug": "our-facility",
+      "menu": "Our Facility",
+      "title": "Our Facility \u2014 Plan a Conversation in Karachi | Hub Leather",
+      "description": "Find Hub Leather's Karachi address, explore a leather-making process guide, and prepare a useful appointment or facility discussion.",
+      "bodyClass": "hp-facility",
+      "file": "our-facility.html",
+      "mainContentWords": 785,
+      "sections": 7,
+      "existingPageOverwritten": false
+    },
+    {
+      "slug": "our-products",
+      "menu": "Our Products",
+      "title": "Our Products \u2014 A Leather Collection Perspective | Hub Leather",
+      "description": "Explore Hub Leather's footwear, bags, jackets, wallets, belts, and accessories in one editorial collection overview.",
+      "bodyClass": "hp-products",
+      "file": "our-products.html",
+      "mainContentWords": 883,
+      "sections": 7,
+      "existingPageOverwritten": false
+    },
+    {
+      "slug": "quality-certifications",
+      "menu": "Quality & Certifications",
+      "title": "Quality & Certifications \u2014 Detail and Documentation | Hub Leather",
+      "description": "Understand leather quality considerations, prepare a product review, and ask Hub Leather about relevant current documentation.",
+      "bodyClass": "hp-quality",
+      "file": "quality-certifications.html",
+      "mainContentWords": 855,
+      "sections": 7,
+      "existingPageOverwritten": false
+    },
+    {
+      "slug": "exhibition",
+      "menu": "Exibition",
+      "title": "Exhibition \u2014 Materials Meet Conversation | Hub Leather",
+      "description": "Plan a focused Hub Leather showcase conversation, prepare your meeting agenda, and inquire about confirmed exhibition arrangements.",
+      "bodyClass": "hp-exhibition",
+      "file": "exhibition.html",
+      "mainContentWords": 783,
+      "sections": 7,
+      "existingPageOverwritten": false
+    },
+    {
+      "slug": "contact-us",
+      "menu": "Contact Us",
+      "title": "Contact Us \u2014 Start a Leather Project Conversation | Hub Leather",
+      "description": "Contact Hub Leather in Karachi by email or telephone, find the published address, and prepare a clear product or business inquiry.",
+      "bodyClass": "hp-contact",
+      "file": "contact-us.html",
+      "mainContentWords": 996,
+      "sections": 7,
+      "existingPageOverwritten": false
+    }
+  ],
+  "runtimeFetch": false
+}

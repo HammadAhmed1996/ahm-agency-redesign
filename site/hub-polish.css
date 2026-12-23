@@ -1,0 +1,331 @@
+/*
+ * Hub Leather — additive width and motion polish.
+ * styles.css is the unmodified client-approved snapshot. All rules here are
+ * scoped to .hlp-site. !important is limited to captured inline geometry,
+ * WPBakery's generated !important spacing, and accessibility overrides.
+ */
+.hlp-site {
+  --hlp-content-width: 1200px;
+  --hlp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hlp-interaction: 280ms;
+  --hlp-reveal: 620ms;
+}
+
+/* Full-bleed shells use the layout viewport (not 100vw, which includes the
+ * scrollbar). The original 1200px inner reading width is retained. */
+.hlp-site #content .content-container,
+.hlp-site #colophon .footer-custom-inner > .container {
+  width: 100%;
+  max-width: none;
+  padding-inline: 0;
+}
+.hlp-site #content .content-row,
+.hlp-site #colophon .footer-custom-inner > .container > .row {
+  margin-inline: 0;
+}
+.hlp-site #content #primary,
+.hlp-site #colophon .footer-custom-inner > .container > .row > .col-12 {
+  padding-inline: 0;
+  min-width: 0;
+}
+.hlp-site .wpb-content-wrapper > .vc_row {
+  margin-inline: 0;
+}
+.hlp-site #page .vc_row[data-vc-full-width="true"] {
+  left: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding-inline: max(0px, calc((100% - var(--hlp-content-width)) / 2)) !important;
+}
+.hlp-site #page .vc_row[data-vc-stretch-content="true"] {
+  padding-inline: 0 !important;
+}
+.hlp-site .vc_column_container,
+.hlp-site .vc_column-inner,
+.hlp-site .ct-fancybox-holder {
+  min-width: 0;
+}
+@media (min-width: 992px) {
+  .hlp-site #colophon .container .ct-scroll-top {
+    right: calc(max(0px, (100% - var(--hlp-content-width)) / 2) - 55px);
+  }
+}
+
+/* The existing single hero frame, without rebuilding Slider Revolution.
+ * Its 760px height, text positions, colors, and media are retained. */
+.hlp-site #main .wpb-content-wrapper > .vc_row:first-child > .vc_column_container > .vc_column-inner {
+  padding-inline: 0;
+}
+.hlp-site #SR7_45_1 > sr7-content {
+  left: 0 !important;
+  width: 100% !important;
+}
+.hlp-site #SR7_45_1-133-7 > img {
+  width: 100% !important;
+}
+.hlp-site #SR7_45_1-133-1 {
+  left: max(15px, calc(50% - 300px)) !important;
+  width: calc(100% - 30px) !important;
+  max-width: 600px;
+}
+.hlp-site #SR7_45_1-133-4 {
+  left: 0 !important;
+  width: 100% !important;
+}
+.hlp-site #SR7_45_1-133-1 > sr7-mask {
+  left: max(0px, calc((100% - 414px) / 2)) !important;
+  width: min(414px, 100%) !important;
+}
+.hlp-site #SR7_45_1-133-3 {
+  width: 100% !important;
+}
+.hlp-site #SR7_45_1-133-5 {
+  left: calc(50% - 128px) !important;
+}
+
+/* Frozen Owl tracks: retain every item/clone and the captured starting item.
+ * Only the item widths and the matching track offset respond to the viewport.
+ * No new carousel behavior, controls, content, or reorder is introduced. */
+.hlp-site #ct-fancybox-carousel {
+  --hlp-item-width: calc((100% - 90px) / 4);
+  --hlp-track-offset: calc(-100% - 30px);
+}
+.hlp-site #ct-testimonial-carousel {
+  --hlp-item-width: calc((100% - 60px) / 3);
+  --hlp-track-offset: calc(-100% - 30px);
+}
+.hlp-site :is(#ct-fancybox-carousel, #ct-testimonial-carousel) .owl-stage {
+  display: flex;
+  gap: 30px;
+  width: 100% !important;
+  transform: translateX(var(--hlp-track-offset)) !important;
+  transition: none;
+}
+.hlp-site :is(#ct-fancybox-carousel, #ct-testimonial-carousel) .owl-stage::after {
+  content: none;
+}
+.hlp-site :is(#ct-fancybox-carousel, #ct-testimonial-carousel) .owl-item {
+  flex: 0 0 var(--hlp-item-width);
+  width: var(--hlp-item-width) !important;
+  margin-right: 0 !important;
+  min-width: 0;
+}
+/* At 1366px the original testimonial track includes an extra 15px gutter. */
+.hlp-site #ct-testimonial-carousel .owl-stage {
+  width: calc(100% - 15px) !important;
+}
+.hlp-site .ct-fancybox-carousel.layout2 .item-featured {
+  max-width: 300px;
+  margin-inline: auto;
+}
+
+/* Targeted responsive spacing; the desktop spacing remains untouched. */
+@media (max-width: 1199px) {
+  .hlp-site #ct-fancybox-carousel {
+    --hlp-item-width: calc((100% - 30px) / 2);
+    --hlp-track-offset: calc(-200% - 60px);
+  }
+  .hlp-site #ct-testimonial-carousel {
+    --hlp-item-width: calc((100% - 30px) / 2);
+    --hlp-track-offset: calc(-150% - 45px);
+  }
+  .hlp-site .vc_custom_1790861270633 {
+    padding-inline: clamp(20px, 4vw, 50px) !important;
+  }
+  .hlp-site .ct-fancybox-layout2 .ct-fancybox-inner {
+    padding: 24px 20px;
+  }
+}
+@media (max-width: 767px) {
+  .hlp-site #ct-fancybox-carousel {
+    --hlp-item-width: 100%;
+    --hlp-track-offset: calc(-400% - 120px);
+  }
+  .hlp-site #ct-testimonial-carousel {
+    --hlp-item-width: 100%;
+    --hlp-track-offset: calc(-300% - 90px);
+  }
+  .hlp-site .vc_custom_1616645732297,
+  .hlp-site .vc_custom_1616308358754,
+  .hlp-site .vc_custom_1571757008419 {
+    padding-inline: 15px !important;
+  }
+  .hlp-site .ct-banner {
+    margin-top: 30px;
+    margin-right: 15px;
+  }
+  .hlp-site .ct-fancybox-layout2 .ct-fancybox-inner {
+    padding: 24px 20px;
+  }
+}
+@media (max-width: 600px) {
+  .hlp-site #SR7_45_1-133-3 {
+    font-size: clamp(42px, 11vw, 60px) !important;
+    line-height: 1.167 !important;
+  }
+  .hlp-site #SR7_45_1-133-4 {
+    white-space: normal !important;
+  }
+}
+/* Only the full-bleed editorial paragraph can become too long on wide screens. */
+.hlp-site .vc_custom_1790859939735 .ct-heading-desc {
+  max-width: 65ch;
+}
+
+/* The exporter left these original components permanently invisible. Make
+ * content visible by default, also when JS is blocked/disabled/unsupported. */
+.hlp-site .wpb_animate_when_almost_visible {
+  opacity: 1;
+  animation: none;
+}
+
+/* Progressive, once-only reveals. Transforms do not change layout geometry. */
+.hlp-site .hlp-reveal {
+  transition: opacity var(--hlp-reveal) var(--hlp-ease),
+    translate var(--hlp-reveal) var(--hlp-ease);
+}
+.hlp-site .hlp-reveal.hlp-reveal-pending {
+  opacity: 0;
+  translate: 0 12px;
+}
+.hlp-site .hlp-reveal:focus-within {
+  opacity: 1;
+  translate: none;
+}
+
+/* Preserve every existing base/hover color, radius, border and dimension.
+ * Explicit property lists replace broad theme transitions on these targets. */
+.hlp-site #page :is(a, .btn, button, input[type="submit"], .ct-fancybox-inner,
+  .ct-counter-inner, .ct-fancybox-item .grid-item-inner) {
+  transition: transform var(--hlp-interaction) var(--hlp-ease),
+    opacity var(--hlp-interaction) var(--hlp-ease),
+    color var(--hlp-interaction) ease,
+    background-color var(--hlp-interaction) ease,
+    border-color var(--hlp-interaction) ease,
+    box-shadow var(--hlp-interaction) ease;
+}
+.hlp-site #primary-menu > li > a {
+  transition: color var(--hlp-interaction) ease,
+    background-color var(--hlp-interaction) ease !important;
+}
+.hlp-site #header-wrap .primary-menu > li > a::before {
+  width: calc(100% + 2px);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--hlp-interaction) var(--hlp-ease);
+}
+.hlp-site #header-wrap .primary-menu > li:hover > a::before,
+.hlp-site #header-wrap .primary-menu > li > a:focus-visible::before {
+  transform: scaleX(1);
+}
+.hlp-site #page a[href]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.hlp-site .wpb_single_image .vc_single_image-wrapper {
+  overflow: hidden;
+}
+.hlp-site .wpb_single_image img,
+.hlp-site .ct-fancybox-carousel.layout2 .item-featured img,
+.hlp-site .ct-banner.layout1 .ct-banner-inner .ct-image img {
+  transition: transform 420ms var(--hlp-ease),
+    border-color var(--hlp-interaction) ease,
+    box-shadow var(--hlp-interaction) ease;
+}
+.hlp-site .ct-banner.layout1 .ct-banner-inner .ct-image::before {
+  transition: transform 420ms var(--hlp-ease);
+}
+.hlp-site .ct-banner.layout1.hover-border .ct-banner-inner .ct-image:hover::before {
+  right: 0;
+  top: 0;
+  transform: translate(6px, -6px);
+}
+.hlp-site .ct-banner.layout1.hover-border .ct-banner-inner .ct-image:hover img {
+  transform: translate(-6px, 6px);
+}
+.hlp-site .ct-counter-single.layout1 .ct-counter-inner::after {
+  height: 100%;
+  top: auto;
+  bottom: 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--hlp-interaction) var(--hlp-ease);
+}
+.hlp-site .ct-counter-single.layout1 .ct-counter-inner:hover::after {
+  transform: scaleY(1);
+}
+.hlp-site .ct-counter-single :is(.ct-counter-title, .ct-counter-digit, .ct-counter-icon i),
+.hlp-site .ct-fancybox-layout2 :is(.ct-fancybox-title, .ct-fancybox-content, .ct-fancybox-icon i) {
+  transition: color var(--hlp-interaction) ease,
+    transform var(--hlp-interaction) var(--hlp-ease);
+}
+.hlp-site .ct-counter-single .ct-separator {
+  transition: background-color var(--hlp-interaction) ease;
+}
+.hlp-site #ct-service-grid .item-footer a::before,
+.hlp-site #ct-service-grid .item-footer a::after {
+  transition: transform var(--hlp-interaction) var(--hlp-ease),
+    opacity var(--hlp-interaction) ease;
+  transition-delay: 0s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hlp-site .wpb_single_image .vc_single_image-wrapper:hover img,
+  .hlp-site .ct-fancybox-carousel.layout2 .item-featured:hover img {
+    transform: scale(1.025);
+  }
+  .hlp-site .ct-fancybox-item:hover .grid-item-inner {
+    transform: translateY(-3px);
+  }
+  .hlp-site .ct-counter-single.layout1 .ct-counter-inner:hover {
+    transform: translateY(-4px);
+  }
+  .hlp-site .ct-fancybox-layout2 .ct-fancybox-inner:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 8%);
+  }
+  .hlp-site .ct-fancybox-layout2 .ct-fancybox-inner:hover .ct-fancybox-icon i {
+    transform: scale(1.04);
+  }
+  .hlp-site #page :is(a.btn, .item-footer a):hover {
+    transform: translateY(-2px);
+  }
+  .hlp-site #page :is(a.btn, .item-footer a):active {
+    transform: none;
+  }
+}
+/* Existing hover transforms should not become sticky after a touch. */
+@media (hover: none) {
+  .hlp-site .ct-counter-single.layout1 .ct-counter-inner:hover,
+  .hlp-site .ct-fancybox-layout2 .ct-fancybox-inner:hover .ct-fancybox-icon i,
+  .hlp-site .ct-banner.layout1 .ct-banner-inner .ct-image:hover img,
+  .hlp-site .ct-banner.layout1 .ct-banner-inner .ct-image:hover::before {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hlp-site #page *,
+  .hlp-site #page *::before,
+  .hlp-site #page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hlp-site .hlp-reveal.hlp-reveal-pending {
+    opacity: 1;
+    translate: none;
+  }
+  .hlp-site #page .ct-banner .ct-image::before,
+  .hlp-site #page :is(a.btn, .item-footer a, .ct-counter-inner,
+    .ct-fancybox-inner, .ct-fancybox-icon i, .ct-fancybox-item .grid-item-inner,
+    .wpb_single_image img, .ct-fancybox-carousel .item-featured img,
+    .ct-banner .ct-image img) {
+    transform: none !important;
+  }
+}
+@media print {
+  .hlp-site .hlp-reveal.hlp-reveal-pending {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
